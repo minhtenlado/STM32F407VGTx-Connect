@@ -12,7 +12,7 @@
 ![Status](https://img.shields.io/badge/Hardware-Prototype%20Pending-e7a12f?style=flat-square)
 
 > [!IMPORTANT]
-> **Trạng thái dự án:** Repository chứa **schematic, PCB 4 lớp, hình ảnh 3D, Gerber/Drill, BOM, dữ liệu placement, thư viện AP63300WU-7 và mã nguồn firmware debug tham khảo**. Các file đã được thiết kế/xuất từ KiCad; **chưa có bằng chứng bo đã được lắp ráp và thử nghiệm thực tế**, cũng chưa có báo cáo ERC/DRC được xác minh kèm theo.
+> **Trạng thái dự án:** Repository chứa **schematic, PCB 4 lớp, hình ảnh 3D, Gerber/Drill, BOM, dữ liệu placement, thư viện linh kiện trong `lib/` và mã nguồn firmware debug tham khảo**. Các file đã được thiết kế/xuất từ KiCad; **chưa có bằng chứng bo đã được lắp ráp và thử nghiệm thực tế**, cũng chưa có báo cáo ERC/DRC được xác minh kèm theo.
 >
 > **`firrmware_STLINKV2/` chứa mã nguồn [dap42](https://github.com/devanlai/dap42) (CMSIS-DAP nguồn mở), KHÔNG phải firmware ST-LINK/V2 chính hãng.** Không được mặc định rằng firmware tham khảo sẽ chạy ngay trên bo tự thiết kế nếu chưa kiểm tra chân MCU, USB và clock.
 
@@ -26,7 +26,7 @@
 
 | 3D View 01 | 3D View 02|
 | :---: | :---: |
-| [![STM32F407 Connect — top 3D view](Images/board_3D%282%29.png)](Images/board_3D%282%29.png) | [![STM32F407 Connect — additional 3D perspective](Images/board_3D%283%29.png)](Images/board_3D%283%29.png) |
+| [![STM32F407 Connect — 3D view from the ESP32 side](Images/board_3D%282%29.png)](Images/board_3D%282%29.png) | [![STM32F407 Connect — 3D view from the USB-C side](Images/board_3D%283%29.png)](Images/board_3D%283%29.png) |
 
 > **Lưu ý:** Cả ba ảnh là bản dựng 3D từ KiCad, chưa phải ảnh bo mạch đã gia công hoặc lắp ráp. Nhấn vào từng ảnh để mở bản gốc.
 
@@ -90,7 +90,7 @@ flowchart TB
 | ESP32 programming | **J13 — 1×5 header** | Đầu nối UART0 của ESP32-C3 |
 | UART jumpers | **JP1, JP2** | Cho phép ngắt/nối UART giữa STM32F407 và ESP32 |
 | User controls | **S1, S2, S3, SW2** | Các nút nhấn và công tắc theo schematic |
-| Custom library | **`library/AP63300WU-7/`** | Symbol, footprint và mô hình STEP của U5 |
+| Project library | **`lib/`** | Toàn bộ symbol, footprint và mô hình 3D của bo mạch |
 
 ### Nguồn hệ thống
 
@@ -195,7 +195,10 @@ Tham khảo thêm: [dap42 upstream](https://github.com/devanlai/dap42) · [libop
 STM32F407VGTx_wifi/
 ├── README.md
 ├── STM32F407VGTx_wifi.kicad_pro      # KiCad project
-├── STM32F407VGTx_wifi.kicad_sch      # Full schematic
+├── STM32F407VGTx_wifi.kicad_sch      # Root schematic: STM32F407
+├── STLINK.kicad_sch                  # Sheet: STM32F103 debug probe, USB
+├── POWER.kicad_sch                   # Sheet: 3.3 V buck
+├── WIFI_ESP32.kicad_sch              # Sheet: ESP32-C3
 ├── STM32F407VGTx_wifi.kicad_pcb      # 4-layer PCB
 ├── schematic.pdf                     # PDF schematic
 ├── Images/
@@ -214,11 +217,13 @@ STM32F407VGTx_wifi/
 │   ├── positions.csv                # Component positions
 │   ├── designators.csv              # Designator list
 │   └── netlist.ipc                  # IPC netlist
-├── library/
-│   └── AP63300WU-7/                 # Custom symbol, footprint and STEP
-│       ├── AP63300WU-7.kicad_sym
-│       ├── SOT95P280X100-6N.kicad_mod
-│       └── AP63300WU-7.step
+├── sym-lib-table                    # Points KiCad to lib/symbols
+├── fp-lib-table                     # Points KiCad to lib/footprints
+├── lib/
+│   ├── symbols/                     # Schematic symbols
+│   ├── footprints/                  # PCB footprints
+│   ├── 3dmodels/                    # STEP models
+│   └── README.md                    # Sources and licenses
 └── firrmware_STLINKV2/              # Upstream dap42 CMSIS-DAP source
     ├── src/
     ├── openocd/
@@ -243,13 +248,16 @@ STM32F407VGTx_wifi/
 | Placement | [production/positions.csv](production/positions.csv) |
 | Full images | [Images/](Images/) |
 | CMSIS-DAP firmware source | [firrmware_STLINKV2/](firrmware_STLINKV2/) |
-| AP63300WU-7 library | [library/AP63300WU-7/](library/AP63300WU-7/) |
+| Symbol, footprint, 3D library | [lib/](lib/) |
+
+> [!WARNING]
+> **`production/` vẫn là bản xuất ngày 02/11/2026 của layout cũ, không khớp với PCB hiện tại.** Không dùng để đặt bo. Hãy xuất lại Gerber, drill, BOM và placement từ `STM32F407VGTx_wifi.kicad_pcb`.
 
 ### Mở project trên KiCad 10
 
 1. Tải/clone repository rồi giữ nguyên cấu trúc thư mục.
 2. Mở file `STM32F407VGTx_wifi.kicad_pro` bằng **KiCad 10**.
-3. Kiểm tra và khai báo thư viện tùy chỉnh **AP63300WU-7** nếu KiCad báo không tìm thấy symbol/footprint.
+3. Không cần cài thêm thư viện: symbol, footprint và mô hình 3D đều nằm trong [`lib/`](lib/), project tự trỏ vào đó.
 4. Mở Schematic Editor → **Inspect → Electrical Rules Checker (ERC)**.
 5. Mở PCB Editor → **Inspect → Design Rules Checker (DRC)**, kiểm tra lại netlist và quy tắc sản xuất trước khi xuất Gerber mới.
 

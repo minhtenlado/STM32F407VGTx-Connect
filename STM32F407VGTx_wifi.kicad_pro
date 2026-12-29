@@ -178,6 +178,7 @@
         {
           "td_allow_use_two_tracks": true,
           "td_curve_segcount": 0,
+          "td_enabled": false,
           "td_height_ratio": 1.0,
           "td_length_ratio": 0.5,
           "td_maxheight": 2.0,
@@ -189,6 +190,7 @@
         {
           "td_allow_use_two_tracks": true,
           "td_curve_segcount": 0,
+          "td_enabled": false,
           "td_height_ratio": 1.0,
           "td_length_ratio": 0.5,
           "td_maxheight": 2.0,
@@ -200,6 +202,7 @@
         {
           "td_allow_use_two_tracks": true,
           "td_curve_segcount": 0,
+          "td_enabled": false,
           "td_height_ratio": 1.0,
           "td_length_ratio": 0.5,
           "td_maxheight": 2.0,
@@ -488,6 +491,7 @@
       "pin_to_pin": "warning",
       "power_pin_not_driven": "error",
       "same_local_global_label": "warning",
+      "same_local_global_power": "warning",
       "similar_label_and_power": "warning",
       "similar_labels": "warning",
       "similar_power": "warning",
@@ -535,8 +539,8 @@
     "meta": {
       "version": 5
     },
-    "net_colors": null,
-    "netclass_assignments": null,
+    "net_colors": {},
+    "netclass_assignments": {},
     "netclass_patterns": []
   },
   "pcbnew": {
@@ -680,13 +684,25 @@
         "uuid": "639c2343-094c-401a-86bf-d36f672b75ca"
       }
     ],
-    "used_designators": "BT1,#PWR2-3,#PWR5-12,#PWR14-20,#PWR23-51,#PWR54-55,#PWR94-112,L1,Y1-3,FB1,C1-28,C54-56,C62,J1-5,J11-15,R1-23,R58,JP1-2,S1-3,D1-4,D7,D13,U1-5,U9,U14,Q1,SW1-2",
+    "used_designators": "#PWR2-3,#PWR5-12,#PWR14-20,#PWR23-51,#PWR54-55,#PWR94-112,BT1,C1-30,C54-56,C62,D1-4,D7,D13,FB1,J1-5,J11-15,JP1-2,L1,Q1,R1-23,R58,S1-3,SW1-2,U1-5,U9,U14,Y1-3",
     "variants": []
   },
   "sheets": [
     [
       "639c2343-094c-401a-86bf-d36f672b75ca",
       "STM32F407VGTx_wifi"
+    ],
+    [
+      "d83d692e-d181-45e4-92f0-16153c3734bb",
+      "WIFI_ESP32"
+    ],
+    [
+      "fccb2df4-b132-4b36-a3ac-fd57ada3d2f1",
+      "STLINK"
+    ],
+    [
+      "7ab07aed-e10e-41e2-9997-1257be1b174e",
+      "POWER"
     ]
   ],
   "text_variables": {},

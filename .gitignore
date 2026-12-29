@@ -1,0 +1,5 @@
+# KiCad automatic backups and local caches
+.history/
+*-backups/
+~*.lck
+fp-info-cache
