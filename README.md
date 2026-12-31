@@ -12,27 +12,27 @@
 ![Status](https://img.shields.io/badge/Hardware-Prototype%20Pending-e7a12f?style=flat-square)
 
 > [!IMPORTANT]
-> **Trạng thái dự án:** Repository chứa **schematic, PCB 4 lớp, hình ảnh 3D, Gerber/Drill, BOM, dữ liệu placement, thư viện linh kiện trong `lib/` và mã nguồn firmware debug tham khảo**. Các file đã được thiết kế/xuất từ KiCad; **chưa có bằng chứng bo đã được lắp ráp và thử nghiệm thực tế**, cũng chưa có báo cáo ERC/DRC được xác minh kèm theo.
+> **Project status:** the repository contains the **schematic, 4-layer PCB, 3D images, Gerber/drill files, BOM, placement data, the component library in `lib/` and the reference source code of the debug firmware**. ERC and DRC in KiCad 10.0.6 report 0 errors. The board **has not been assembled or tested yet**. The files in `production/` are still from the old layout, so do not order boards from them.
 >
-> **`firrmware_STLINKV2/` chứa mã nguồn [dap42](https://github.com/devanlai/dap42) (CMSIS-DAP nguồn mở), KHÔNG phải firmware ST-LINK/V2 chính hãng.** Không được mặc định rằng firmware tham khảo sẽ chạy ngay trên bo tự thiết kế nếu chưa kiểm tra chân MCU, USB và clock.
+> **`firrmware_STLINKV2/` contains the source code of [dap42](https://github.com/devanlai/dap42) (open-source CMSIS-DAP). It is NOT the official ST-LINK/V2 firmware.** Its pins match the schematic, but it has not been run on this board yet.
 
 ## 1. PCB 3D Preview
 
-### Tổng quan bo mạch
+### Board Overview
 
 [![STM32F407 Connect — 3D PCB overview](Images/board_3D%281%29.png)](Images/board_3D%281%29.png)
 
-### Hai góc nhìn 3D bổ sung
+### Two More 3D Views
 
 | 3D View 01 | 3D View 02|
 | :---: | :---: |
 | [![STM32F407 Connect — 3D view from the ESP32 side](Images/board_3D%282%29.png)](Images/board_3D%282%29.png) | [![STM32F407 Connect — 3D view from the USB-C side](Images/board_3D%283%29.png)](Images/board_3D%283%29.png) |
 
-> **Lưu ý:** Cả ba ảnh là bản dựng 3D từ KiCad, chưa phải ảnh bo mạch đã gia công hoặc lắp ráp. Nhấn vào từng ảnh để mở bản gốc.
+> **Note:** All three images are 3D renders from KiCad, not photos of a fabricated or assembled board. Click an image to open the original.
 
 ## 2. PCB Layout — 4 Copper Layers
 
-Bo mạch được thiết kế với **bốn lớp đồng**: `F.Cu`, `In1.Cu`, `In2.Cu`, `B.Cu`. Các hình dưới đây được lấy trực tiếp từ thư mục [`Images/`](Images/) trong project.
+The board has **four copper layers**: `F.Cu`, `In1.Cu`, `In2.Cu`, `B.Cu`. The images below come directly from the [`Images/`](Images/) folder of the project.
 
 | Front Copper — `F.Cu` | Inner Copper 1 — `In1.Cu` |
 | :---: | :---: |
@@ -42,16 +42,16 @@ Bo mạch được thiết kế với **bốn lớp đồng**: `F.Cu`, `In1.Cu`,
 | :---: | :---: |
 | [![PCB Inner Layer 2](Images/in2.png)](Images/in2.png) | [![PCB Back Copper](Images/B_cu.png)](Images/B_cu.png) |
 
-### Toàn bộ các lớp đồng
+### All Copper Layers
 
 [![All PCB copper layers](Images/ALL_layers.png)](Images/ALL_layers.png)
 
-### Bố trí footprint
+### Footprint Placement
 
 [![PCB footprint placement](Images/footprint.png)](Images/footprint.png)
 
 > [!NOTE]
-> Ảnh các lớp và tập tin sản xuất là **kết quả xuất thiết kế**. Chúng chưa chứng minh các đường tín hiệu đã qua kiểm tra SI/EMC, ERC/DRC hoặc kiểm thử phần cứng.
+> The layer images and the production files are **design outputs**. They do not prove that the signal traces have passed SI/EMC checks or hardware tests.
 
 ## 3. System Architecture
 
@@ -71,123 +71,123 @@ flowchart TB
     EXT["External UART programmer"] -->|"J13 / ESP32 UART0"| ESP
 ```
 
-Đây là **kiến trúc phần cứng dự kiến**. Các chức năng CMSIS-DAP, Virtual COM và Wi-Fi/BLE chỉ hoạt động sau khi có firmware đúng và kiểm thử trên bo thực tế.
+This is the **intended hardware architecture**. CMSIS-DAP, the Virtual COM port and Wi-Fi/BLE work only after the right firmware has been installed and tested on a real board.
 
 ## 4. Hardware Overview
 
-| Khối | Linh kiện / đầu nối thực tế | Vai trò |
+| Block | Component / connector | Role |
 | --- | --- | --- |
-| Main MCU | **U3 — STM32F407VGTx** | MCU ARM Cortex-M4, chạy ứng dụng chính |
-| Debug MCU | **U1 — STM32F103CBTx** | Phần cứng debug probe tích hợp, dự kiến dùng CMSIS-DAP |
-| Wireless | **U4 — ESP32-C3-WROOM-02** | Wi-Fi 2.4 GHz, Bluetooth Low Energy (BLE) |
-| USB | **J2 — USB-C 2.0 (16 chân)** | USB dữ liệu và cấp nguồn đầu vào |
-| USB ESD | **U2 — USBLC6-2SC6** | Bảo vệ ESD cho USB D+/D− |
-| Power converter | **U5 — AP63300WU-7**, **L1 — 4.7 µH** | Buck 5 V sang 3.3 V, IC có định mức đầu ra tới 3 A |
-| Reverse-current blocking | **D3 — SS34** | Diode Schottky trên đường cấp nguồn USB |
-| Clocks | **Y1, Y2 — 8 MHz** | HSE riêng cho STM32F103 và STM32F407 |
-| GPIO expansion | **J3, J4, J5, J11, J12** | Các chân mở rộng thể hiện trong project |
-| Debug-MCU programming | **J1 — 1×5 header** | Nạp/khôi phục STM32F103 bằng SWD ngoài |
-| ESP32 programming | **J13 — 1×5 header** | Đầu nối UART0 của ESP32-C3 |
-| UART jumpers | **JP1, JP2** | Cho phép ngắt/nối UART giữa STM32F407 và ESP32 |
-| User controls | **S1, S2, S3, SW2** | Các nút nhấn và công tắc theo schematic |
-| Project library | **`lib/`** | Toàn bộ symbol, footprint và mô hình 3D của bo mạch |
+| Main MCU | **U3 — STM32F407VGTx** | ARM Cortex-M4 MCU, runs the main application |
+| Debug MCU | **U1 — STM32F103CBTx** | Onboard debug-probe hardware, intended for CMSIS-DAP |
+| Wireless | **U4 — ESP32-C3-WROOM-02** | 2.4 GHz Wi-Fi, Bluetooth Low Energy (BLE) |
+| USB | **J2 — USB-C 2.0 (16-pin)** | USB data and power input |
+| USB ESD | **U2 — USBLC6-2SC6** | ESD protection for USB D+/D− |
+| Power converter | **U5 — AP63300WU-7**, **L1 — 4.7 µH** | 5 V to 3.3 V buck, IC rated for up to 3 A output |
+| Reverse-current blocking | **D3 — SS34** | Schottky diode in the USB supply path |
+| Clocks | **Y1, Y2 — 8 MHz** | Separate HSE crystals for the STM32F103 and the STM32F407 |
+| GPIO expansion | **J3, J4, J5, J11, J12** | Expansion headers with the GPIO pins of the project |
+| Debug-MCU programming | **J1 — 1×5 header** | Programs or recovers the STM32F103 with an external SWD probe |
+| ESP32 programming | **J13 — 1×5 header** | UART0 header of the ESP32-C3 |
+| UART jumpers | **JP1, JP2** | Connect or disconnect the UART between the STM32F407 and the ESP32 |
+| User controls | **S1, S2, S3, SW2** | Push buttons and a switch, see the schematic |
+| Project library | **`lib/`** | All symbols, footprints and 3D models of the board |
 
-### Nguồn hệ thống
+### System Power
 
-Nguồn USB đi qua **D3 (SS34)**; **AP63300WU-7** tạo đường **3.3 V** cho các mạch trên bo. Thiết kế Buck có **L1 = 4.7 µH**, tụ bootstrap, cầu chia áp FB và các tụ lọc đầu vào/đầu ra.
+USB power goes through **D3 (SS34)**, then the **AP63300WU-7** generates the **3.3 V** rail for the circuits on the board. The buck design has **L1 = 4.7 µH**, a bootstrap capacitor, a voltage divider on FB, and input and output filter capacitors.
 
 > [!WARNING]
-> **3 A là định mức đầu ra của IC Buck, không phải mức dòng mà mọi cổng USB-C máy tính cho phép lấy.** Dòng khả dụng phụ thuộc nguồn USB, điện trở CC, dây cáp, bảo vệ quá dòng và tải thực tế. Cần kiểm tra dòng đỉnh của ESP32-C3, nhiệt độ linh kiện và khả năng cấp nguồn trước khi khai thác toàn bộ tải.
+> **3 A is the output rating of the buck IC, not the current that every USB-C port on a computer can supply.** The available current depends on the USB source, the CC resistors, the cable, the overcurrent protection and the actual load. Check the peak current of the ESP32-C3, the component temperatures and the supply capability before you use the full load.
 >
-> USBLC6-2SC6 bảo vệ **xung ESD**; nó **không thay thế** thiết bị giới hạn quá dòng liên tục trên VBUS.
+> The USBLC6-2SC6 protects against **ESD pulses**. It does **not replace** a device that limits continuous overcurrent on VBUS.
 
-### HSE và RTC
+### HSE and RTC
 
-- **Y1 = 8 MHz:** nguồn HSE dự kiến cho STM32F103.
-- **Y2 = 8 MHz:** HSE của STM32F407, nối với **PH0/OSC_IN** và **PH1/OSC_OUT**.
-- Các tụ tải được thể hiện trong schematic; giá trị cuối cần đối chiếu datasheet của đúng mã thạch anh và ký sinh layout.
-- Thiết kế không sử dụng thạch anh RTC/LSE ngoài 32.768 kHz.
+- **Y1 = 8 MHz:** intended HSE source of the STM32F103.
+- **Y2 = 8 MHz:** HSE of the STM32F407, connected to **PH0/OSC_IN** and **PH1/OSC_OUT**.
+- The load capacitors are shown in the schematic. Check their final values against the datasheet of the actual crystal and the parasitics of the layout.
+- The design does not use an external 32.768 kHz RTC/LSE crystal.
 
 ## 5. STM32 Programming, Debugging & UART
 
 ### A. Onboard debug path
 
-Đường debug được thiết kế như sau:
+The debug path is designed as follows:
 
 `PC → J2 USB-C → U1 STM32F103 → SWD → U3 STM32F407`
 
-| Chức năng | STM32F103 (U1) | STM32F407 (U3) |
+| Function | STM32F103 (U1) | STM32F407 (U3) |
 | --- | --- | --- |
 | SWDIO | PB14 | PA13 |
 | SWCLK | PB13 | PA14 |
 | Target reset | PB0 | NRST |
-| UART đến MCU chính | PA2 / USART2_TX | PD9 / USART3_RX |
-| UART từ MCU chính | PA3 / USART2_RX | PD8 / USART3_TX |
+| UART to the main MCU | PA2 / USART2_TX | PD9 / USART3_RX |
+| UART from the main MCU | PA3 / USART2_RX | PD8 / USART3_TX |
 
-**Chân U1, U3 và tên net cần được đối chiếu trong bản schematic đang phát hành** trước khi thay đổi firmware hoặc PCB. Các đường SWD/UART được thiết kế cho chức năng debug và Virtual COM, **không có nghĩa thiết bị đã được nhận là ST-LINK trên PC**.
+**Check the pins of U1 and U3 and the net names against the released schematic** before you change the firmware or the PCB. The SWD and UART lines are designed for debugging and a Virtual COM port. **This does not mean that a PC already detects the board as an ST-LINK.**
 
 ### B. First-time programming of debug MCU
 
-**J1 là header dùng để nạp chính U1 (STM32F103)** theo BOM của project. Khi STM32F103 mới chưa có firmware, cần **probe SWD bên ngoài** để nạp firmware probe lần đầu. Không nhầm J1 với cổng debug mặc định của STM32F407.
+**J1 is the header that programs U1 (STM32F103) itself.** A new STM32F103 has no firmware, so the first time you need an **external SWD probe** to flash the probe firmware. Do not mistake J1 for a debug port of the STM32F407: U3 has no SWD header of its own and is programmed through U1.
 
 ### C. ESP32-C3 UART
 
-Sơ đồ dành hai đường UART giữa MCU chính và ESP32-C3, qua **JP1/JP2**:
+The schematic has two UART lines between the main MCU and the ESP32-C3, through **JP1/JP2**:
 
-| STM32F407 | ESP32-C3 | Hướng tín hiệu |
+| STM32F407 | ESP32-C3 | Signal direction |
 | --- | --- | --- |
-| PD5 / USART2_TX | GPIO6 (RX do firmware cấu hình) | STM32 → ESP32 |
-| PD6 / USART2_RX | GPIO7 (TX do firmware cấu hình) | ESP32 → STM32 |
+| PD5 / USART2_TX | GPIO6 (RX, set by firmware) | STM32 → ESP32 |
+| PD6 / USART2_RX | GPIO7 (TX, set by firmware) | ESP32 → STM32 |
 
-Đóng JP1/JP2 để nối UART. Trên ESP32-C3, UART có thể gán qua GPIO Matrix; firmware phải cấu hình đúng chân, điện áp logic **3.3 V**, tốc độ baud và giao thức.
+Close JP1/JP2 to connect the UART. The ESP32-C3 can assign UART signals through its GPIO Matrix, so the firmware must set the correct pins, baud rate and protocol. The logic level is **3.3 V**.
 
 ## 6. Debugger Firmware — dap42 / CMSIS-DAP
 
-Mã nguồn đi kèm được lưu tại [`firrmware_STLINKV2/`](firrmware_STLINKV2/). **Tên thư mục được giữ đúng như trong project, kể cả cách viết `firrmware`.**
+The source code is in [`firrmware_STLINKV2/`](firrmware_STLINKV2/). **The folder name is kept exactly as in the project, including the spelling `firrmware`.**
 
 > [!IMPORTANT]
-> Đây là mã nguồn **[dap42](https://github.com/devanlai/dap42)** cho CMSIS-DAP, **không phải firmware ST-LINK/V2 chính thức**. Dự án dap42 có nhiều cấu hình STM32F103 cho các bo khác nhau. Cần sửa/đối chiếu chân debug, USB RENUM, LED, HSE và UART với phần cứng của project này trước khi sử dụng.
+> This is the source code of **[dap42](https://github.com/devanlai/dap42)**, a CMSIS-DAP firmware, **not the official ST-LINK/V2 firmware**. dap42 has several STM32F103 configurations for different boards. The one that fits this board is `STLINKV2-1`: its debug pins, USB `RENUM`, LED, HSE and UART match U1 in the schematic.
 
-### Nội dung firmware hiện có
+### Firmware Contents
 
-| Đường dẫn | Nội dung |
+| Path | Contents |
 | --- | --- |
-| [`firrmware_STLINKV2/src/`](firrmware_STLINKV2/src/) | Mã nguồn CMSIS-DAP, USB và cấu hình MCU |
-| [`firrmware_STLINKV2/src/targets.mk`](firrmware_STLINKV2/src/targets.mk) | Danh sách build target |
-| [`firrmware_STLINKV2/Makefile`](firrmware_STLINKV2/Makefile) | Hệ thống build |
-| [`firrmware_STLINKV2/openocd/`](firrmware_STLINKV2/openocd/) | Ví dụ cấu hình OpenOCD |
-| [`firrmware_STLINKV2/FLASHING.md`](firrmware_STLINKV2/FLASHING.md) | Hướng dẫn nạp firmware từ upstream |
-| [`firrmware_STLINKV2/LICENSE`](firrmware_STLINKV2/LICENSE) | Giấy phép nguồn firmware |
+| [`firrmware_STLINKV2/src/`](firrmware_STLINKV2/src/) | CMSIS-DAP and USB source code, MCU configuration |
+| [`firrmware_STLINKV2/src/targets.mk`](firrmware_STLINKV2/src/targets.mk) | List of build targets |
+| [`firrmware_STLINKV2/Makefile`](firrmware_STLINKV2/Makefile) | Build system |
+| [`firrmware_STLINKV2/openocd/`](firrmware_STLINKV2/openocd/) | OpenOCD configuration examples |
+| [`firrmware_STLINKV2/FLASHING.md`](firrmware_STLINKV2/FLASHING.md) | Upstream flashing guide |
+| [`firrmware_STLINKV2/LICENSE`](firrmware_STLINKV2/LICENSE) | License of the firmware source |
 
-### Biên dịch firmware tham khảo (Ubuntu)
+### Building the Firmware (Ubuntu)
 
-Bản RAR **chưa có mã nguồn trong `firrmware_STLINKV2/libopencm3/`**; cần bổ sung dependency trước khi build.
+The repository **does not include `firrmware_STLINKV2/libopencm3/`**, so download this dependency before you build.
 
 ```bash
 sudo apt update
-sudo apt install git make gcc-arm-none-eabi binutils-arm-none-eabi
+sudo apt install git make python3 gcc-arm-none-eabi libnewlib-arm-none-eabi
 
 cd firrmware_STLINKV2
-# Chỉ thực hiện nếu thư mục libopencm3 đang trống
- git clone https://github.com/libopencm3/libopencm3.git libopencm3
+git clone https://github.com/libopencm3/libopencm3.git libopencm3
+git -C libopencm3 checkout 3a85f91ed8bfe3322cda4ccec63eae2717f67f00
 
-# Ví dụ build cho profile STM32F103 Blue Pill của dap42:
-make DAP103-BLUEPILL.bin
+# DAP103-NUCLEO is the build of the STLINKV2-1 configuration
+make DAP103-NUCLEO.bin
 ```
 
 > [!CAUTION]
-> **Không nạp thẳng file `DAP103-BLUEPILL.bin` lên U1 của PCB này** trước khi đối chiếu `src/stm32f103/bluepill/target.c`, `config.h`, mạch điều khiển USB pull-up `RENUM` và UART. Đây mới là ví dụ về **cách build target có sẵn**, không phải firmware đã tùy biến và kiểm chứng cho bo STM32F407 Wi-Fi/BLE.
+> **Flash only `build/DAP103-NUCLEO.bin` to U1.** Builds for other boards, such as `DAP103-BLUEPILL.bin`, use different pins. The firmware builds successfully but has **not been run on a real board yet**, so test the USB pull-up `RENUM`, SWD and the UART on the first prototype.
 
-Tham khảo thêm: [dap42 upstream](https://github.com/devanlai/dap42) · [libopencm3](https://github.com/libopencm3/libopencm3) · [OpenOCD](https://openocd.org/).
+More information: [dap42 upstream](https://github.com/devanlai/dap42) · [libopencm3](https://github.com/libopencm3/libopencm3) · [OpenOCD](https://openocd.org/).
 
 ## 7. ESP32-C3 Wi-Fi & Bluetooth LE
 
-**ESP32-C3-WROOM-02 (U4)** cung cấp kết nối **Wi-Fi 2.4 GHz và Bluetooth Low Energy**. ESP32-C3 **không hỗ trợ Bluetooth Classic**.
+The **ESP32-C3-WROOM-02 (U4)** provides **2.4 GHz Wi-Fi and Bluetooth Low Energy**. The ESP32-C3 **does not support Bluetooth Classic**.
 
-- **J13 (`ESP32_UART0_PROG`)**: chân UART0 phục vụ nạp và kiểm tra module.
-- **JP1/JP2**: cầu nối UART với STM32F407.
-- Dữ liệu qua Wi-Fi/BLE cần firmware riêng cho ESP32-C3; **project RAR hiện không chứa firmware ứng dụng hoàn chỉnh cho U3 hoặc U4**.
-- Khi bố trí anten ESP32-C3 phải tuân thủ vùng keep-out, không đổ đồng hoặc đặt kim loại vào khu vực cấm theo tài liệu module.
+- **J13 (`ESP32_UART0_PROG`)**: UART0 pins for programming and testing the module.
+- **JP1/JP2**: UART jumpers to the STM32F407.
+- Wi-Fi/BLE data transfer needs separate firmware for the ESP32-C3. **The repository has no application firmware for U3 or U4 yet.**
+- The placement of the ESP32-C3 antenna must follow the keep-out area: no copper pour and no metal in the restricted area given in the module documentation.
 
 ## 8. Project Structure
 
@@ -234,11 +234,11 @@ STM32F407VGTx_wifi/
     └── README.md
 ```
 
-> `Images/` dùng **chữ I viết hoa**; tên `in1.png` và `in2.png` cũng viết thường như trong RAR. GitHub phân biệt chữ hoa/chữ thường trong đường dẫn.
+> `Images/` starts with a **capital I**, while `in1.png` and `in2.png` are lowercase. Paths on GitHub are case-sensitive.
 
 ### Quick Links
 
-| Tài nguyên | Liên kết |
+| Resource | Link |
 | --- | --- |
 | KiCad PCB | [STM32F407VGTx_wifi.kicad_pcb](STM32F407VGTx_wifi.kicad_pcb) |
 | KiCad schematic | [STM32F407VGTx_wifi.kicad_sch](STM32F407VGTx_wifi.kicad_sch) |
@@ -251,40 +251,40 @@ STM32F407VGTx_wifi/
 | Symbol, footprint, 3D library | [lib/](lib/) |
 
 > [!WARNING]
-> **`production/` vẫn là bản xuất ngày 02/11/2026 của layout cũ, không khớp với PCB hiện tại.** Không dùng để đặt bo. Hãy xuất lại Gerber, drill, BOM và placement từ `STM32F407VGTx_wifi.kicad_pcb`.
+> **`production/` still holds the files exported from the old layout on 2 November 2026. They do not match the current PCB.** Do not use them to order boards. Export new Gerber, drill, BOM and placement files from `STM32F407VGTx_wifi.kicad_pcb`.
 
-### Mở project trên KiCad 10
+### Opening the Project in KiCad 10
 
-1. Tải/clone repository rồi giữ nguyên cấu trúc thư mục.
-2. Mở file `STM32F407VGTx_wifi.kicad_pro` bằng **KiCad 10**.
-3. Không cần cài thêm thư viện: symbol, footprint và mô hình 3D đều nằm trong [`lib/`](lib/), project tự trỏ vào đó.
-4. Mở Schematic Editor → **Inspect → Electrical Rules Checker (ERC)**.
-5. Mở PCB Editor → **Inspect → Design Rules Checker (DRC)**, kiểm tra lại netlist và quy tắc sản xuất trước khi xuất Gerber mới.
+1. Download or clone the repository and keep the folder structure unchanged.
+2. Open `STM32F407VGTx_wifi.kicad_pro` with **KiCad 10**.
+3. No extra libraries are needed: the symbols, footprints and 3D models are all in [`lib/`](lib/), and the project already points there.
+4. Open the Schematic Editor → **Inspect → Electrical Rules Checker (ERC)**.
+5. Open the PCB Editor → **Inspect → Design Rules Checker (DRC)**, then check the netlist and the manufacturing rules again before you export new Gerber files.
 
 ## 9. Verification Checklist
 
-- [x] Có project KiCad 10 và schematic đầy đủ.
-- [x] Có PCB **4 lớp đồng** `F.Cu`, `In1.Cu`, `In2.Cu`, `B.Cu`.
-- [x] Có ba ảnh 3D, bốn ảnh lớp đồng, ảnh tổng hợp và footprint.
-- [x] Có tập tin Gerber, drill, BOM, component positions và IPC netlist.
-- [x] Có thiết kế STM32F407VGTx, STM32F103CBTx, ESP32-C3 và nguồn AP63300WU-7.
-- [x] Có IC USBLC6-2SC6 bảo vệ ESD ở đường USB.
-- [x] Có mã nguồn dap42/CMSIS-DAP để tham khảo tích hợp debug.
-- [ ] Chạy và lưu **báo cáo ERC/DRC** với số lỗi đã xử lý.
-- [ ] Xác nhận footprint, pin số, 3D model, vị trí pad và BOM trùng linh kiện đặt mua.
-- [ ] Kiểm tra USB Type-C/CC, `RENUM`, bảo vệ VBUS và dòng cấp nguồn từ USB thực tế.
-- [ ] Xác nhận HSE 8 MHz, VCAP, boot/reset, SWD và UART trên nguyên mẫu.
-- [ ] Hoàn thiện bản firmware CMSIS-DAP tương thích chân U1 và kiểm tra nạp/debug U3.
-- [ ] Hoàn thiện firmware STM32F407 và ESP32-C3, thử Wi-Fi/BLE thực tế.
-- [ ] Thử nghiệm PCB đã lắp ráp, kiểm tra nhiệt, ổn định nguồn và mức nhiễu.
+- [x] KiCad 10 project with a complete schematic.
+- [x] PCB with **4 copper layers**: `F.Cu`, `In1.Cu`, `In2.Cu`, `B.Cu`.
+- [x] Three 3D images, four copper layer images, a combined image and a footprint image.
+- [x] Gerber, drill, BOM, component position and IPC netlist files (from the old layout, see the warning in section 8).
+- [x] STM32F407VGTx, STM32F103CBTx, ESP32-C3 and AP63300WU-7 power supply design.
+- [x] USBLC6-2SC6 ESD protection on the USB lines.
+- [x] dap42/CMSIS-DAP source code as a reference for the debug circuit.
+- [x] ERC with 0 errors and 0 warnings. DRC with 0 errors, 0 unconnected items and 4 silkscreen warnings, where U4 and J2 cross the board edge.
+- [ ] Confirm that the footprints, pin numbers, 3D models, pad positions and BOM match the parts to be ordered.
+- [ ] Check USB Type-C/CC, `RENUM`, VBUS protection and the current available from a real USB port.
+- [ ] Confirm the 8 MHz HSE, VCAP, boot/reset, SWD and UART on a prototype.
+- [ ] Flash the CMSIS-DAP firmware to U1, then test programming and debugging of U3.
+- [ ] Complete the STM32F407 and ESP32-C3 firmware and test Wi-Fi/BLE on real hardware.
+- [ ] Test the assembled PCB: temperature, supply stability and noise.
 
 ## 10. Safety & Licensing
 
-- Các chân MCU, SWD, UART và ESP32-C3 dùng mức logic **3.3 V**, không tùy tiện cấp tín hiệu 5 V vào chân không chịu được 5 V.
-- Tải dòng lớn qua USB cần có giới hạn dòng phù hợp; **định mức Buck 3 A không bảo đảm nguồn USB cấp được 3 A**.
-- Các file sản xuất là **tài liệu thiết kế** và chưa thay thế cho báo cáo kiểm định phần cứng.
-- **Phần cứng:** Repository chưa có `LICENSE` riêng xác nhận việc cấp phép lại schematic, PCB hoặc ảnh thiết kế. Việc công khai trên GitHub không tự động tương đương open-source hardware.
-- **Firmware:** Mã nguồn dap42 là dự án bên thứ ba; giữ nguyên các giấy phép và thông báo bản quyền trong [`firrmware_STLINKV2/LICENSE`](firrmware_STLINKV2/LICENSE) và các thành phần liên quan.
+- The MCU, SWD, UART and ESP32-C3 pins use **3.3 V** logic. Do not apply 5 V signals to pins that are not 5 V tolerant.
+- High loads over USB need a suitable current limit. **The 3 A rating of the buck does not guarantee that the USB source can supply 3 A.**
+- The production files are **design documents** and do not replace a hardware test report.
+- **Hardware:** the repository has no `LICENSE` file for the schematic, the PCB or the design images. Being public on GitHub does not automatically make it open-source hardware.
+- **Firmware:** dap42 is a third-party project. Keep the licenses and copyright notices in [`firrmware_STLINKV2/LICENSE`](firrmware_STLINKV2/LICENSE) and in the related components.
 
 ---
 

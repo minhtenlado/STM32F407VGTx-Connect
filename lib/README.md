@@ -1,24 +1,24 @@
-# Thư viện của bo mạch STM32F407VGTx_wifi
+# Library of the STM32F407VGTx_wifi Board
 
-Đây là toàn bộ symbol, footprint và mô hình 3D mà schematic và PCB đang dùng. `sym-lib-table` và `fp-lib-table` ở thư mục gốc trỏ vào đây bằng `${KIPRJMOD}`, nên mở project trên máy khác không cần cài thêm thư viện. Khi gửi project, giữ thư mục `lib/` nằm cạnh file `.kicad_pro`.
+This folder contains every symbol, footprint and 3D model used by the schematic and the PCB. `sym-lib-table` and `fp-lib-table` in the project root point here with `${KIPRJMOD}`, so the project opens on another computer without installing any extra library. When you share the project, keep the `lib/` folder next to the `.kicad_pro` file.
 
-| Thư mục | Nội dung |
+| Folder | Contents |
 | --- | --- |
-| `symbols/` | 23 symbol |
-| `footprints/` | 24 footprint |
-| `3dmodels/` | 23 mô hình STEP |
+| `symbols/` | 23 symbols |
+| `footprints/` | 24 footprints |
+| `3dmodels/` | 23 STEP models |
 
-## Nguồn và giấy phép
+## Sources and Licenses
 
-| Thành phần | Nguồn | Giấy phép |
+| Item | Source | License |
 | --- | --- | --- |
-| Symbol, footprint, STEP của AP63300WU-7; symbol và footprint của TS-1187A-B-A-B | SnapEDA | Theo điều khoản của SnapEDA |
-| `USB_C_Receptacle_HRO_TYPE-C-31-M-12.step` | [ebastler/marbastlib](https://github.com/ebastler/marbastlib), file gốc `CON_TYPE-C-31-M-12.step`, chỉ đổi tên | [CERN-OHL-P v2](https://github.com/ebastler/marbastlib/blob/main/LICENSE) |
-| `SW_TS-1187A-B-A-B.step` | [MaloufSleep/ME-ESP8266](https://github.com/MaloufSleep/ME-ESP8266), file gốc `TS-1187A-B-A-B.step`, chỉ đổi tên | MIT, nội dung bên dưới |
-| `Crystal_SMD_ECS_CSM3X-2Pin_7.6x4.1mm.step` | Vẽ lại theo kích thước trong datasheet ECS CSM-3X (7,6 x 4,1 x 2,3 mm) | Thuộc project này |
-| Phần còn lại | Thư viện chuẩn KiCad 10 | CC-BY-SA 4.0 kèm [ngoại lệ cho thiết kế điện tử](https://www.kicad.org/libraries/license/) |
+| AP63300WU-7 symbol, footprint, STEP; TS-1187A-B-A-B symbol and footprint | SnapEDA | Terms of SnapEDA |
+| `USB_C_Receptacle_HRO_TYPE-C-31-M-12.step` | [ebastler/marbastlib](https://github.com/ebastler/marbastlib), original file `CON_TYPE-C-31-M-12.step`, only renamed | [CERN-OHL-P v2](https://github.com/ebastler/marbastlib/blob/main/LICENSE) |
+| `SW_TS-1187A-B-A-B.step` | [MaloufSleep/ME-ESP8266](https://github.com/MaloufSleep/ME-ESP8266), original file `TS-1187A-B-A-B.step`, only renamed | MIT, text below |
+| `Crystal_SMD_ECS_CSM3X-2Pin_7.6x4.1mm.step` | Drawn from the dimensions in the ECS CSM-3X datasheet (7.6 x 4.1 x 2.3 mm) | Part of this project |
+| Everything else | Standard KiCad 10 libraries | CC-BY-SA 4.0 with the [exception for electronic designs](https://www.kicad.org/libraries/license/) |
 
-Hai chỗ khác thư viện chuẩn KiCad: 12 via tản nhiệt của footprint ESP32-C3-WROOM-02 dùng lỗ 0,3 mm thay vì 0,2 mm, và footprint filter của các connector bỏ phần tên thư viện để khớp với tên thư viện chung ở đây.
+There are two differences from the standard KiCad libraries: the 12 thermal vias of the ESP32-C3-WROOM-02 footprint use 0.3 mm holes instead of 0.2 mm, and the footprint filters of the connectors have no library name in them, so they match the single library used here.
 
 ### MIT License (SW_TS-1187A-B-A-B.step)
 
